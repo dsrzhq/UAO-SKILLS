@@ -1,0 +1,8 @@
+interface:
+  icon_small: "./assets/dsrz-arquitectura-48.png"
+  icon_large: "./assets/dsrz-arquitectura-512.png"
+  display_name: "DSRZ Arquitectura"
+  short_description: "Diseña la estructura de carpetas y archivos de un proyecto con IA"
+  default_prompt: "Usa $dsrz-arquitectura para proponer la arquitectura de archivos y carpetas de este proyecto, con contenido inicial y una instrucción para otra conversación."
+policy:
+  allow_implicit_invocation: true

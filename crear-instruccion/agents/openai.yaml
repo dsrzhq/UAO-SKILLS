@@ -1,0 +1,8 @@
+interface:
+  icon_small: "./assets/crear-instruccion-48.png"
+  icon_large: "./assets/crear-instruccion-512.png"
+  display_name: "Crear Instrucción"
+  short_description: "Convierte instrucciones e ideas en Instrucción técnica, Instrucción por objetivo o Prompt Rieseberg"
+  default_prompt: "Tengo este prompt, mejóralo con $crear-instruccion:"
+policy:
+  allow_implicit_invocation: true

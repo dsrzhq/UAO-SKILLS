@@ -1,0 +1,6 @@
+Esta skill se distribuye bajo la licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0).
+Texto completo: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Atribución: DSRZ HQ (https://www.dsrzhq.com). Puedes usarla, modificarla, renombrarla y redistribuirla, incluso con fines comerciales, siempre que cites a DSRZ HQ e indiques si hiciste cambios.
+
+Excepción: el logotipo DSRZ NEXUS, la marca DSRZ y los íconos de la carpeta assets/ no se licencian con esta licencia. Puedes usarlos solo para identificar la autoría original; para cualquier otro uso, pide permiso a DSRZ HQ.

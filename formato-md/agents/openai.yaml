@@ -1,0 +1,8 @@
+interface:
+  icon_small: "./assets/formato-md-48.png"
+  icon_large: "./assets/formato-md-512.png"
+  display_name: "Formato MD"
+  short_description: "Crea, convierte, mejora y valida archivos Markdown"
+  default_prompt: "Usa $formato-md para convertir este documento en un Markdown estructurado y validado, sin sobrescribir el original."
+policy:
+  allow_implicit_invocation: true

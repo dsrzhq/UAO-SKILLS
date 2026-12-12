@@ -1,0 +1,8 @@
+interface:
+  icon_small: "./assets/dsrz-projects-48.png"
+  icon_large: "./assets/dsrz-projects-512.png"
+  display_name: "DSRZ Projects"
+  short_description: "Configura un Proyecto de Claude para una app: campos, instrucciones y blueprint"
+  default_prompt: "Usa $dsrz-projects para configurar el Proyecto de Claude de esta app."
+policy:
+  allow_implicit_invocation: true

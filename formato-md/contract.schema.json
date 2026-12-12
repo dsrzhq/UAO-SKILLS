@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsrz.local/skills/optimd/contract.schema.json",
+  "title": "optimd contract",
+  "description": "Contrato de solicitud y respuesta de scripts/optimd.py (versión 1.0.0). El validador de optimd.py lee este archivo en tiempo de ejecución.",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {"type": "string"},
+        "source_type": {"type": "string", "enum": ["file", "text", "markdown", "agent_output"]},
+        "source_path": {"type": "string", "minLength": 1},
+        "source_content": {"type": "string"},
+        "draft_path": {"type": "string", "minLength": 1},
+        "draft_content": {"type": "string"},
+        "document_type": {"type": "string", "enum": ["generic", "readme", "skill", "agents", "claude", "progress", "decisions", "architecture", "requirements", "implementation", "testing", "changelog", "audit", "report"]},
+        "improvement_level": {"type": "string", "enum": ["normalize", "optimize", "engineer"]},
+        "mode": {"type": "string", "enum": ["enhance", "create", "convert", "agentic"]},
+        "target_renderer": {"type": "string", "enum": ["portable", "commonmark", "gfm"]},
+        "output_path": {"type": "string", "minLength": 1},
+        "preservation_policy": {"type": "string", "enum": ["keep_original", "overwrite_authorized"]},
+        "validation_required": {"type": "boolean"},
+        "ocr_policy": {"type": "string", "enum": ["auto", "off"]}
+      }
+    },
+    "warning": {
+      "type": "object",
+      "required": ["code", "message", "severity"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {"type": "string"},
+        "message": {"type": "string"},
+        "severity": {"type": "string", "enum": ["warning", "info"]},
+        "line": {"type": "integer"},
+        "count": {"type": "integer"}
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["code", "message", "recoverable"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {"type": "string"},
+        "message": {"type": "string"},
+        "recoverable": {"type": "boolean"},
+        "hint": {"type": "string"},
+        "line": {"type": "integer"}
+      }
+    },
+    "response": {
+      "type": "object",
+      "required": ["contract_version", "status", "next_action", "output_path", "output_filename", "document_type", "validation_status", "warnings", "errors", "source_traceability"],
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {"type": "string"},
+        "status": {"type": "string", "enum": ["ok", "ok_with_warnings", "needs_input", "failed"]},
+        "next_action": {"type": "string", "enum": ["accept", "fix", "retry", "escalate", "stop"]},
+        "mode": {"type": ["string", "null"]},
+        "improvement_level": {"type": ["string", "null"]},
+        "output_path": {"type": ["string", "null"]},
+        "output_filename": {"type": ["string", "null"]},
+        "document_type": {"type": ["string", "null"]},
+        "validation_status": {"type": "string", "enum": ["passed", "passed_with_warnings", "failed", "not_run"]},
+        "warnings": {"type": "array", "items": {"$ref": "#/$defs/warning"}},
+        "errors": {"type": "array", "items": {"$ref": "#/$defs/error"}},
+        "questions": {"type": "array", "items": {"type": "string"}},
+        "source_traceability": {"type": "object"},
+        "checks": {"type": "object"}
+      }
+    }
+  }
+}
